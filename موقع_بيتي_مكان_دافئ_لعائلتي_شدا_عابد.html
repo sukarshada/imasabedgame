@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيتي… مكان دافئ لعائلتي | إعداد شدا عابد</title>
+  <style>
+    :root{
+      --pink:#ffd6e8; --rose:#ff8fb1; --peach:#ffe4c7; --yellow:#fff2a8;
+      --mint:#d8f7e6; --sky:#d9efff; --lav:#ece2ff; --purple:#7b4bb7;
+      --blue:#2786c9; --green:#2f9e6d; --orange:#ef8a17; --text:#453457;
+      --white:#ffffff; --shadow:0 12px 30px rgba(90,71,120,.14); --radius:26px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:"Tahoma","Arial","Noto Sans Arabic",sans-serif;color:var(--text);
+      background:
+        radial-gradient(circle at 10% 15%, #fff8c7 0 8%, transparent 8%),
+        radial-gradient(circle at 90% 12%, #ffe0ef 0 7%, transparent 7%),
+        radial-gradient(circle at 14% 70%, #dff7ff 0 9%, transparent 9%),
+        linear-gradient(180deg, #fffaf2, #f7fbff 45%, #fff7fb);
+      min-height:100vh; overflow-x:hidden;
+    }
+    .container{max-width:1200px;margin:0 auto;padding:18px}
+    .hero{
+      position:relative;background:linear-gradient(135deg,#fff4c9,#ffe1ef 50%,#dff5ff);
+      border-radius:34px;padding:28px 22px 24px;box-shadow:var(--shadow);overflow:hidden;
+      border:3px solid rgba(255,255,255,.75);
+    }
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.45}
+    .hero:before{width:180px;height:180px;background:#ffd5e6;left:-45px;top:-35px}
+    .hero:after{width:220px;height:220px;background:#d9efff;right:-60px;bottom:-60px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;position:relative;z-index:1}
+    @media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+    h1{margin:0 0 10px;font-size:clamp(2rem,4vw,3.6rem);line-height:1.15;color:#7d3f94}
+    .subtitle{font-size:1.18rem;line-height:1.95;margin:0 0 15px;max-width:760px}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .badge{background:rgba(255,255,255,.82);padding:10px 14px;border-radius:999px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+    .house-art{background:rgba(255,255,255,.55);border-radius:30px;padding:16px;min-height:290px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+    .scene{width:100%;max-width:430px;aspect-ratio:1.15/1;position:relative}
+    .sun,.cloud,.tree,.house,.grass,.family{position:absolute}
+    .sun{width:82px;height:82px;border-radius:50%;background:#ffd54d;top:12px;right:18px;box-shadow:0 0 0 12px rgba(255,213,77,.17)}
+    .cloud{background:#fff;border-radius:40px;height:30px;width:80px;top:34px;left:42px;box-shadow:28px 8px 0 3px #fff,54px -2px 0 -5px #fff}
+    .grass{right:0;left:0;bottom:0;height:80px;background:#bdeebf;border-radius:24px 24px 20px 20px}
+    .house{width:220px;height:170px;background:#fff5e8;bottom:58px;left:105px;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+    .house:before{content:"";position:absolute;left:-12px;right:-12px;top:-70px;height:80px;background:#ff9fb8;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:12px}
+    .door{position:absolute;width:48px;height:82px;background:#a86c47;bottom:0;left:86px;border-radius:12px 12px 0 0}
+    .window{position:absolute;width:46px;height:40px;background:#cfefff;top:48px;border-radius:10px;border:4px solid #9fd4ff}
+    .window.left{left:28px}.window.right{right:28px}
+    .tree{width:84px;height:120px;bottom:54px;left:12px}
+    .tree:before{content:"";position:absolute;bottom:0;left:32px;width:18px;height:42px;background:#9a6a48;border-radius:10px}
+    .tree:after{content:"";position:absolute;top:0;left:0;width:82px;height:82px;background:#65d28c;border-radius:50%;box-shadow:-6px 18px 0 0 #73db98,12px 24px 0 0 #65d28c}
+    .family{width:120px;height:82px;bottom:55px;right:14px}
+    .person{position:absolute;bottom:0;width:26px;height:54px;background:#7dc1ff;border-radius:16px 16px 9px 9px}
+    .person:before{content:"";position:absolute;top:-18px;left:2px;width:22px;height:22px;border-radius:50%;background:#ffd4b1}
+    .person.one{right:0;background:#ff9eb8}.person.two{right:32px;background:#8fd9ab}.person.three{right:64px;background:#9ec4ff}.person.four{right:92px;background:#ffd37c;width:22px}
+    nav{position:sticky;top:0;z-index:10;margin:18px 0 14px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);border-radius:24px;padding:10px;box-shadow:var(--shadow)}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .tab-btn{border:none;cursor:pointer;border-radius:999px;padding:12px 16px;font-weight:800;font-size:1rem;color:var(--text);background:#fff;box-shadow:0 5px 12px rgba(0,0,0,.05);transition:.2s}
+    .tab-btn.active{background:linear-gradient(135deg,#ff9eb8,#9fd8ff);color:#fff;transform:translateY(-1px)}
+    .section{display:none}.section.active{display:block;animation:fade .35s ease}
+    @keyframes fade{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+    .card{background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .card h2,.card h3{margin-top:0}.card h2{font-size:1.55rem;color:#7d3f94}.card h3{font-size:1.18rem;color:#6a4c92}
+    .mini{display:inline-block;padding:8px 12px;border-radius:999px;background:#f7f0ff;font-weight:800;margin-bottom:8px}
+    .big-text{font-size:1.15rem;line-height:2}
+    .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+    .room{background:linear-gradient(180deg,#fff,#faf7ff);border-radius:22px;padding:16px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.05);border:2px dashed #eadcff}
+    .emoji{font-size:2.2rem;display:block;margin-bottom:8px}
+    .story-box{background:linear-gradient(180deg,#fff9e6,#fff);border-radius:24px;padding:18px;line-height:2.1;font-size:1.14rem}
+    .question-list{display:grid;gap:10px;margin-top:14px}
+    .q{background:#f0fbff;border-radius:18px;padding:13px 14px;font-weight:700}
+    .game-box{background:linear-gradient(180deg,#ffffff,#f8fcff);border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+    .score{display:inline-block;background:#fff3c8;border-radius:999px;padding:10px 14px;font-weight:900;margin-bottom:12px}
+    .choices{display:grid;gap:10px}
+    .choice-btn,.small-btn{border:none;cursor:pointer;border-radius:18px;padding:14px 16px;font-size:1rem;font-weight:800}
+    .choice-btn{background:#eef8ff;color:#2d4f72}.choice-btn:hover{background:#e1f2ff}
+    .small-btn{background:linear-gradient(135deg,#ffa0b7,#8fceff);color:#fff}
+    .feedback{margin-top:12px;padding:14px;border-radius:18px;line-height:1.9;background:#fff8eb;min-height:70px}
+    .count-items{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+    .bubble{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#f3f8ff;font-size:1.8rem;box-shadow:0 6px 14px rgba(0,0,0,.06)}
+    .number-choices{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    @media (max-width:700px){.number-choices{grid-template-columns:repeat(3,1fr)}}
+    .drop-zone{min-height:72px;border:3px dashed #d7e9ff;border-radius:20px;padding:12px;background:#f7fbff;margin-top:10px}
+    .drag-list{display:flex;flex-wrap:wrap;gap:10px}
+    .drag-item{background:#fff0f6;border:2px solid #ffd0e1;padding:10px 14px;border-radius:999px;cursor:grab;font-weight:800}
+    .song{background:linear-gradient(135deg,#fff0f6,#fff9dc,#eef9ff);border-radius:30px;padding:20px;text-align:center;box-shadow:var(--shadow)}
+    .song p{font-size:1.25rem;line-height:2.1;margin:0}
+    .checklist{display:grid;gap:10px}
+    .check-item{background:#f7fff7;border-radius:18px;padding:12px 14px;font-weight:700}
+    .footer{margin:22px 0 10px;text-align:center;color:#7f6c90;line-height:1.9}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>بَيْتِي… مَكَانٌ دَافِئٌ لِعَائِلَتِي</h1>
+          <p class="subtitle">
+            مَوْقِعٌ تَعْلِيمِيٌّ تَفَاعُلِيٌّ مُلَوَّنٌ وَمَمْلُوءٌ بِالحَيَاةِ، مُخَصَّصٌ لأَطْفَالِ الرَّوْضَةِ الَّذِينَ يَتَكَلَّمُونَ بِاللُّغَةِ العَرَبِيَّةِ.
+            يَتَعَرَّفُ الطِّفْلُ فِيهِ عَلَى البَيْتِ، وَغُرَفِهِ، وَأَفْرَادِ العَائِلَةِ، وَيَلْعَبُ أَلْعَابًا صَغِيرَةً عَنِ العَدِّ وَالتَّصْنِيفِ وَالفَهْمِ.
+          </p>
+          <div class="badges">
+            <span class="badge">🌸 لُغَة</span>
+            <span class="badge">🔢 حِسَاب</span>
+            <span class="badge">🏠 مَعْرِفَة</span>
+            <span class="badge">🎨 أَنْشِطَة</span>
+            <span class="badge">🎵 أُغْنِيَة</span>
+            <span class="badge">إِعْدَاد: شَدَا عَابِد</span>
+          </div>
+        </div>
+        <div class="house-art" aria-hidden="true">
+          <div class="scene">
+            <div class="sun"></div><div class="cloud"></div><div class="grass"></div><div class="tree"></div>
+            <div class="house"><div class="window left"></div><div class="window right"></div><div class="door"></div></div>
+            <div class="family"><div class="person one"></div><div class="person two"></div><div class="person three"></div><div class="person four"></div></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav><div class="tabs">
+      <button class="tab-btn active" data-tab="home">الرَّئِيسِيَّة</button>
+      <button class="tab-btn" data-tab="language">اللُّغَة</button>
+      <button class="tab-btn" data-tab="story">القِصَّة</button>
+      <button class="tab-btn" data-tab="math">الحِسَاب</button>
+      <button class="tab-btn" data-tab="sorting">التَّصْنِيف</button>
+      <button class="tab-btn" data-tab="sensory">أَنْشِطَة حِسِّيَّة</button>
+      <button class="tab-btn" data-tab="song">الأُغْنِيَة</button>
+      <button class="tab-btn" data-tab="evaluation">التَّقْوِيم</button>
+    </div></nav>
+
+    <section class="section active" id="home">
+      <div class="card-grid">
+        <div class="card"><span class="mini">🌼 الفِكْرَة</span><h2>مَا هُوَ البَيْتُ؟</h2><p class="big-text">البَيْتُ هُوَ مَكَانٌ نَعِيشُ فِيهِ مَعَ عَائِلَتِنَا. فِي البَيْتِ نَشْعُرُ بِالأَمَانِ وَالرَّاحَةِ وَالحُبِّ.</p></div>
+        <div class="card"><span class="mini">👨‍👩‍👧‍👦 نِقَاش</span><h2>لِنَتَحَدَّثْ</h2><p class="big-text">مَنْ يَعِيشُ مَعَكَ فِي البَيْتِ؟<br>مَاذَا نَفْعَلُ فِي البَيْتِ؟<br>مَا الغُرْفَةُ الَّتِي تُحِبُّهَا أَكْثَرَ؟</p></div>
+        <div class="card"><span class="mini">🏡 غُرَفُ البَيْت</span>
+          <div class="rooms">
+            <div class="room"><span class="emoji">🍳</span>المَطْبَخ</div>
+            <div class="room"><span class="emoji">🛏️</span>غُرْفَةُ النَّوْم</div>
+            <div class="room"><span class="emoji">🛁</span>الحَمَّام</div>
+            <div class="room"><span class="emoji">🛋️</span>الصَّالُون</div>
+            <div class="room"><span class="emoji">🚪</span>بَاب</div>
+            <div class="room"><span class="emoji">🪟</span>نَافِذَة</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="language">
+      <div class="card-grid">
+        <div class="card"><span class="mini">🗣️ نَشَاط 1</span><h2>سَمِّ الغُرْفَةَ</h2>
+          <div class="rooms">
+            <div class="room"><span class="emoji">🍳</span>أَيْنَ نَطْبُخُ؟<br><strong>المَطْبَخ</strong></div>
+            <div class="room"><span class="emoji">🛏️</span>أَيْنَ نَنَامُ؟<br><strong>غُرْفَةُ النَّوْم</strong></div>
+            <div class="room"><span class="emoji">🛁</span>أَيْنَ نَغْسِلُ أَيْدِينَا؟<br><strong>الحَمَّام</strong></div>
+            <div class="room"><span class="emoji">🛋️</span>أَيْنَ نَجْلِسُ مَعًا؟<br><strong>الصَّالُون</strong></div>
+          </div>
+        </div>
+        <div class="card"><span class="mini">✏️ نَشَاط 2</span><h2>أَكْمِلِ الجُمْلَةَ</h2><p class="big-text">أَنَا أَنَامُ فِي <strong>غُرْفَةِ النَّوْم</strong>.<br>أَنَا آكُلُ فِي <strong>المَطْبَخ</strong>.<br>أَنَا أَجْلِسُ مَعَ عَائِلَتِي فِي <strong>الصَّالُون</strong>.<br>أَنَا أَغْسِلُ يَدَيَّ فِي <strong>الحَمَّام</strong>.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="card">
+        <span class="mini">📖 قِصَّة قَصِيرَة</span><h2>بَيْتِي الجَمِيل</h2>
+        <div class="story-box">
+          يَسْكُنُ سَامِي مَعَ عَائِلَتِهِ فِي بَيْتٍ جَمِيلٍ وَدَافِئٍ. فِي الصَّبَاحِ يَسْتَيْقِظُ مِنْ غُرْفَةِ النَّوْمِ،
+          ثُمَّ يَذْهَبُ إِلَى المَطْبَخِ لِيَأْكُلَ الفُطُورَ مَعَ أُمِّهِ وَأَبِيهِ. بَعْدَ ذَلِكَ يَجْلِسُ مَعَ أُخْتِهِ فِي الصَّالُونِ،
+          وَيَلْعَبَانِ مَعًا. وَعِنْدَمَا يُرِيدُ أَنْ يَغْسِلَ يَدَيْهِ، يَدْخُلُ إِلَى الحَمَّامِ. سَامِي يُحِبُّ بَيْتَهُ،
+          لأَنَّهُ فِيهِ حُبٌّ وَأَمَانٌ وَعَائِلَةٌ تُحِبُّ بَعْضَهَا.
+        </div>
+        <div class="question-list">
+          <div class="q">❓ أَيْنَ يَنَامُ سَامِي؟</div>
+          <div class="q">❓ أَيْنَ تَأْكُلُ العَائِلَةُ الفُطُورَ؟</div>
+          <div class="q">❓ مَعَ مَنْ يَلْعَبُ سَامِي؟</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="math">
+      <div class="card-grid">
+        <div class="game-box">
+          <div class="score">نِقَاطِي: <span id="countScore">0</span></div>
+          <h2>🔢 لُعْبَة العَدِّ</h2>
+          <p class="big-text">عُدَّ النَّوَافِذَ، ثُمَّ اخْتَرِ الرَّقْمَ الصَّحِيحَ.</p>
+          <div class="count-items" id="countItems"></div>
+          <div class="number-choices" id="numberChoices"></div>
+          <div class="feedback" id="countFeedback">اِبْدَأْ بِالعَدِّ.</div>
+          <div style="margin-top:12px"><button class="small-btn" id="newCountRound">جَوْلَةٌ جَدِيدَة</button></div>
+        </div>
+        <div class="game-box">
+          <div class="score">نِقَاطِي: <span id="matchScore">0</span></div>
+          <h2>🧮 مُطَابَقَة العَدَد</h2>
+          <p class="big-text">انْظُرْ إِلَى الأَشْيَاءِ، ثُمَّ اخْتَرِ العَدَدَ المُنَاسِبَ.</p>
+          <div class="count-items" id="matchItems"></div>
+          <div class="number-choices" id="matchChoices"></div>
+          <div class="feedback" id="matchFeedback">سَمِّ الأَشْيَاءَ ثُمَّ عُدَّهَا.</div>
+          <div style="margin-top:12px"><button class="small-btn" id="newMatchRound">جَوْلَةٌ جَدِيدَة</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sorting">
+      <div class="card-grid"><div class="game-box">
+        <h2>🧩 لُعْبَة التَّصْنِيف</h2>
+        <p class="big-text">اِسْحَبِ الأَدَوَاتِ إِلَى المَكَانِ الصَّحِيحِ.</p>
+        <div class="drag-list">
+          <span class="drag-item" draggable="true" data-type="kitchen">مِلْعَقَة</span>
+          <span class="drag-item" draggable="true" data-type="kitchen">قِدْر</span>
+          <span class="drag-item" draggable="true" data-type="sleep">وِسَادَة</span>
+          <span class="drag-item" draggable="true" data-type="sleep">بِطَّانِيَّة</span>
+          <span class="drag-item" draggable="true" data-type="kitchen">كَأْس</span>
+          <span class="drag-item" draggable="true" data-type="sleep">سَرِير</span>
+        </div>
+        <div class="card-grid" style="margin-top:14px">
+          <div class="card"><h3>🍳 أَدَوَاتُ المَطْبَخ</h3><div class="drop-zone" id="kitchenZone"></div></div>
+          <div class="card"><h3>🛏️ أَدَوَاتُ النَّوْم</h3><div class="drop-zone" id="sleepZone"></div></div>
+        </div>
+        <div class="feedback" id="sortFeedback">اِسْحَبِ الكَلِمَاتِ وَضَعْهَا فِي المَكَانِ المُنَاسِبِ.</div>
+      </div></div>
+    </section>
+
+    <section class="section" id="sensory">
+      <div class="card-grid">
+        <div class="card"><span class="mini">🏠 بِنَاء</span><h2>ابْنِ بَيْتًا</h2><p class="big-text">اِسْتَخْدِمْ مُكَعَّبَاتٍ أَوْ كَرَاتِين لِبِنَاءِ بَيْتٍ بَسِيطٍ. يُمْكِنُ أَنْ تَصْنَعَ بَابًا وَنَافِذَتَيْنِ.</p></div>
+        <div class="card"><span class="mini">🎨 رَسْم</span><h2>ارْسُمْ بَيْتَكَ</h2><p class="big-text">ارْسُمْ بَيْتَكَ وَعَائِلَتَكَ. مَنْ يَعِيشُ مَعَكَ؟ كَمْ نَافِذَةً فِي بَيْتِكَ؟</p></div>
+        <div class="card"><span class="mini">🧱 مُجَسَّم</span><h2>بَيْتٌ ثُلَاثِيُّ الأَبْعَاد</h2><p class="big-text">اِسْتَخْدِمْ أَكْوَابًا وَوَرَقًا مُلَوَّنًا. كُلُّ كُوبٍ يُمَثِّلُ غُرْفَةً فِي البَيْتِ.</p></div>
+        <div class="card"><span class="mini">👐 تَمْثِيل</span><h2>لَعِبُ الأَدْوَار</h2><p class="big-text">مَثِّلْ دَوْرَ الأُمِّ أَوِ الأَبِ أَوِ الطِّفْلِ. اطْبُخْ، نَظِّفْ، نَمْ، أَوْ اِجْلِسْ مَعَ العَائِلَةِ.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="song">
+      <div class="song">
+        <div class="mini">🎵 نَشَاطٌ غِنَائِيّ</div><h2 style="color:#7d3f94">أُغْنِيَةُ البَيْت</h2>
+        <p>هٰذَا بَيْتِي، فِيهِ أُمِّي<br>فِيهِ أَبِي وَإِخْوَتِي<br>نَأْكُلُ، نَلْعَبُ، نَنَامُ<br>فِيهِ حُبٌّ وَابْتِسَامُ</p>
+      </div>
+    </section>
+
+    <section class="section" id="evaluation">
+      <div class="card">
+        <span class="mini">✅ تَقْوِيم بَسِيط</span><h2>هَلِ الطِّفْلُ يَسْتَطِيعُ؟</h2>
+        <div class="checklist">
+          <div class="check-item">✔️ أَنْ يُسَمِّيَ غُرَفَ البَيْتِ</div>
+          <div class="check-item">✔️ أَنْ يَذْكُرَ أَفْرَادَ عَائِلَتِهِ</div>
+          <div class="check-item">✔️ أَنْ يَعُدَّ حَتَّى العَدَدِ 5</div>
+          <div class="check-item">✔️ أَنْ يُشَارِكَ فِي اللُّعْبَةِ وَالنِّقَاشِ</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">إِعْدَاد: شَدَا عَابِد<br>مَوْقِعٌ تَعْلِيمِيٌّ تَفَاعُلِيٌّ لِأَطْفَالِ الرَّوْضَةِ</div>
+  </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    });
+
+    const houseItem = '🪟';
+    let countScore = 0;
+    const countItems = document.getElementById('countItems');
+    const numberChoices = document.getElementById('numberChoices');
+    const countFeedback = document.getElementById('countFeedback');
+    const countScoreSpan = document.getElementById('countScore');
+
+    function newCountRound(){
+      countItems.innerHTML = '';
+      numberChoices.innerHTML = '';
+      const correct = Math.floor(Math.random()*5)+1;
+      for(let i=0;i<correct;i++){
+        const el = document.createElement('div');
+        el.className = 'bubble';
+        el.textContent = houseItem;
+        countItems.appendChild(el);
+      }
+      [1,2,3,4,5].forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = num;
+        btn.onclick = () => {
+          if(num === correct){
+            countScore++;
+            countScoreSpan.textContent = countScore;
+            countFeedback.textContent = 'أَحْسَنْتَ! العَدَدُ الصَّحِيحُ هُوَ ' + correct + ' .';
+            countFeedback.style.background = '#ecfff1';
+          } else {
+            countFeedback.textContent = 'حَاوِلْ مَرَّةً أُخْرَى. عُدَّ بِهُدُوءٍ.';
+            countFeedback.style.background = '#fff7eb';
+          }
+        };
+        numberChoices.appendChild(btn);
+      });
+    }
+    document.getElementById('newCountRound').addEventListener('click', newCountRound);
+    newCountRound();
+
+    const matchSets = [
+      {emoji:'🪑', name:'كُرْسِيّ', count:3},
+      {emoji:'🛏️', name:'سَرِير', count:2},
+      {emoji:'🪟', name:'نَافِذَة', count:4},
+      {emoji:'🚪', name:'بَاب', count:1},
+      {emoji:'🍽️', name:'صَحْن', count:5}
+    ];
+    let matchScore = 0;
+    const matchItems = document.getElementById('matchItems');
+    const matchChoices = document.getElementById('matchChoices');
+    const matchFeedback = document.getElementById('matchFeedback');
+    const matchScoreSpan = document.getElementById('matchScore');
+
+    function newMatchRound(){
+      matchItems.innerHTML = '';
+      matchChoices.innerHTML = '';
+      const set = matchSets[Math.floor(Math.random()*matchSets.length)];
+      for(let i=0;i<set.count;i++){
+        const el = document.createElement('div');
+        el.className = 'bubble';
+        el.textContent = set.emoji;
+        matchItems.appendChild(el);
+      }
+      [1,2,3,4,5].forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = num;
+        btn.onclick = () => {
+          if(num === set.count){
+            matchScore++;
+            matchScoreSpan.textContent = matchScore;
+            matchFeedback.textContent = 'رَائِع! عَدَدُ ' + set.name + ' هُوَ ' + set.count + ' .';
+            matchFeedback.style.background = '#ecfff1';
+          } else {
+            matchFeedback.textContent = 'لَيْسَ هٰذَا. انْظُرْ وَعُدَّ مِنْ جَدِيد.';
+            matchFeedback.style.background = '#fff7eb';
+          }
+        };
+        matchChoices.appendChild(btn);
+      });
+    }
+    document.getElementById('newMatchRound').addEventListener('click', newMatchRound);
+    newMatchRound();
+
+    let dragged = null;
+    const sortFeedback = document.getElementById('sortFeedback');
+    document.querySelectorAll('.drag-item').forEach(item => {
+      item.addEventListener('dragstart', () => dragged = item);
+    });
+    function setupZone(zone, type, label){
+      zone.addEventListener('dragover', e => e.preventDefault());
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        if(!dragged) return;
+        if(dragged.dataset.type === type){
+          zone.appendChild(dragged);
+          sortFeedback.textContent = 'أَحْسَنْتَ! هٰذِهِ الأَدَاةُ مِن ' + label + ' .';
+          sortFeedback.style.background = '#ecfff1';
+        } else {
+          sortFeedback.textContent = 'حَاوِلْ مَرَّةً أُخْرَى. فَكِّرْ: أَيْنَ نَسْتَعْمِلُ هٰذَا؟';
+          sortFeedback.style.background = '#fff7eb';
+        }
+      });
+    }
+    setupZone(document.getElementById('kitchenZone'),'kitchen','أَدَوَاتِ المَطْبَخ');
+    setupZone(document.getElementById('sleepZone'),'sleep','أَدَوَاتِ النَّوْم');
+  </script>
+</body>
+</html>
